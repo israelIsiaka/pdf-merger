@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class _Star {
   double x;
@@ -56,6 +57,8 @@ class _ConstellationBackgroundState extends State<ConstellationBackground>
 
   @override
   Widget build(BuildContext context) {
+    final background = AppColors.of(context).background;
+    final starColor = Theme.of(context).colorScheme.secondary;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
@@ -63,6 +66,8 @@ class _ConstellationBackgroundState extends State<ConstellationBackground>
           painter: _ConstellationPainter(
             stars: _stars,
             progress: _controller.value,
+            background: background,
+            starColor: starColor,
           ),
           child: const SizedBox.expand(),
         );
@@ -74,15 +79,22 @@ class _ConstellationBackgroundState extends State<ConstellationBackground>
 class _ConstellationPainter extends CustomPainter {
   final List<_Star> stars;
   final double progress;
+  final Color background;
+  final Color starColor;
 
-  _ConstellationPainter({required this.stars, required this.progress});
+  _ConstellationPainter({
+    required this.stars,
+    required this.progress,
+    required this.background,
+    required this.starColor,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
     // Background
     canvas.drawRect(
       Rect.fromLTWH(0, 0, size.width, size.height),
-      Paint()..color = const Color(0xFF080c18),
+      Paint()..color = background,
     );
 
     final t = progress * 2 * pi;
@@ -104,7 +116,7 @@ class _ConstellationPainter extends CustomPainter {
             Offset(a.x * size.width, a.y * size.height),
             Offset(b.x * size.width, b.y * size.height),
             Paint()
-              ..color = Color.fromRGBO(60, 120, 255, opacity)
+              ..color = starColor.withValues(alpha: opacity)
               ..strokeWidth = 0.6,
           );
         }
@@ -120,7 +132,7 @@ class _ConstellationPainter extends CustomPainter {
 
       // Glow
       final glowPaint = Paint()
-        ..color = const Color(0xFF7ab4ff).withAlpha(30)
+        ..color = starColor.withAlpha(30)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
       canvas.drawCircle(Offset(cx, cy), r * 2.5, glowPaint);
 
@@ -128,12 +140,14 @@ class _ConstellationPainter extends CustomPainter {
       canvas.drawCircle(
         Offset(cx, cy),
         r,
-        Paint()..color = const Color(0xFF7ab4ff).withAlpha((200 * pulse).toInt()),
+        Paint()..color = starColor.withAlpha((200 * pulse).toInt()),
       );
     }
   }
 
   @override
   bool shouldRepaint(_ConstellationPainter old) =>
-      old.progress != progress;
+      old.progress != progress ||
+      old.background != background ||
+      old.starColor != starColor;
 }
