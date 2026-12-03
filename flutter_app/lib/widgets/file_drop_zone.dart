@@ -27,6 +27,7 @@ class _FileDropZoneState extends State<FileDropZone> {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return DropTarget(
       onDragEntered: (_) => setState(() => _isDragging = true),
       onDragExited: (_) => setState(() => _isDragging = false),
@@ -51,12 +52,12 @@ class _FileDropZoneState extends State<FileDropZone> {
         decoration: BoxDecoration(
           color: _isDragging
               ? const Color(0xFF4f7ef7).withAlpha(20)
-              : AppTheme.cardBackground,
+              : c.cardBackground,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: _isDragging
-                ? AppTheme.primary
-                : AppTheme.cardBorder,
+                ? c.primary
+                : c.cardBorder,
             width: _isDragging ? 2 : 1,
           ),
         ),
@@ -68,13 +69,13 @@ class _FileDropZoneState extends State<FileDropZone> {
                   ? Icons.file_download_rounded
                   : Icons.upload_file_rounded,
               size: 40,
-              color: _isDragging ? AppTheme.primary : AppTheme.textSecondary,
+              color: _isDragging ? c.primary : c.textSecondary,
             ),
             const SizedBox(height: 12),
             Text(
               widget.label,
               style: TextStyle(
-                color: _isDragging ? AppTheme.primary : AppTheme.textPrimary,
+                color: _isDragging ? c.primary : c.textPrimary,
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
               ),
@@ -82,8 +83,8 @@ class _FileDropZoneState extends State<FileDropZone> {
             const SizedBox(height: 6),
             Text(
               widget.sublabel,
-              style: const TextStyle(
-                color: AppTheme.textSecondary,
+              style: TextStyle(
+                color: c.textSecondary,
                 fontSize: 13,
               ),
             ),

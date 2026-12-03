@@ -24,6 +24,7 @@ class _CustomElevatedButtonState extends State<CustomElevatedButton> {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return GestureDetector(
       onTapDown: (_) {
         if (widget.enabled) setState(() => _pressed = true);
@@ -41,8 +42,8 @@ class _CustomElevatedButtonState extends State<CustomElevatedButton> {
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
           decoration: BoxDecoration(
             color: widget.enabled
-                ? (_pressed ? AppTheme.primary.withOpacity(0.8) : AppTheme.primary)
-                : AppTheme.cardBorder,
+                ? (_pressed ? c.primary.withOpacity(0.8) : c.primary)
+                : c.cardBorder,
             borderRadius: BorderRadius.circular(8),
           ),
           child: Row(
@@ -52,14 +53,14 @@ class _CustomElevatedButtonState extends State<CustomElevatedButton> {
                 Icon(
                   widget.icon,
                   size: 18,
-                  color: widget.enabled ? Colors.white : AppTheme.textSecondary,
+                  color: widget.enabled ? Colors.white : c.textSecondary,
                 ),
                 const SizedBox(width: 8),
               ],
               Text(
                 widget.label,
                 style: TextStyle(
-                  color: widget.enabled ? Colors.white : AppTheme.textSecondary,
+                  color: widget.enabled ? Colors.white : c.textSecondary,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -95,6 +96,7 @@ class _CustomOutlinedButtonState extends State<CustomOutlinedButton> {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return GestureDetector(
       onTap: widget.enabled ? widget.onPressed : null,
       child: MouseRegion(
@@ -106,8 +108,8 @@ class _CustomOutlinedButtonState extends State<CustomOutlinedButton> {
           decoration: BoxDecoration(
             border: Border.all(
               color: widget.enabled
-                  ? (_hovered ? AppTheme.primary : AppTheme.cardBorder)
-                  : AppTheme.cardBorder.withAlpha(100),
+                  ? (_hovered ? c.primary : c.cardBorder)
+                  : c.cardBorder.withAlpha(100),
             ),
             borderRadius: BorderRadius.circular(8),
           ),
@@ -118,14 +120,14 @@ class _CustomOutlinedButtonState extends State<CustomOutlinedButton> {
                 Icon(
                   widget.icon,
                   size: 18,
-                  color: widget.enabled ? AppTheme.textPrimary : AppTheme.textSecondary,
+                  color: widget.enabled ? c.textPrimary : c.textSecondary,
                 ),
                 const SizedBox(width: 8),
               ],
               Text(
                 widget.label,
                 style: TextStyle(
-                  color: widget.enabled ? AppTheme.textPrimary : AppTheme.textSecondary,
+                  color: widget.enabled ? c.textPrimary : c.textSecondary,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
