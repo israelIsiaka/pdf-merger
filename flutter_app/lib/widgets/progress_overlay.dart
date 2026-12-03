@@ -15,6 +15,7 @@ class ProgressOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Stack(
       children: [
         child,
@@ -26,26 +27,26 @@ class ProgressOverlay extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(32),
                   decoration: BoxDecoration(
-                    color: AppTheme.cardBackground,
+                    color: c.cardBackground,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppTheme.cardBorder),
+                    border: Border.all(color: c.cardBorder),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const SizedBox(
+                      SizedBox(
                         width: 48,
                         height: 48,
                         child: CircularProgressIndicator(
-                          color: AppTheme.primary,
+                          color: c.primary,
                           strokeWidth: 3,
                         ),
                       ),
                       const SizedBox(height: 20),
                       Text(
                         message,
-                        style: const TextStyle(
-                          color: AppTheme.textPrimary,
+                        style: TextStyle(
+                          color: c.textPrimary,
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
                         ),
